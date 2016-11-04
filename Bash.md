@@ -1,3 +1,9 @@
+# Why Bash?
+
+> The short answer is because linux is really GNU/Linux. Only the kernel is linux but the base collection of utilities providing the Unix like environment is provided by GNU and the GNU shell is bash
+>
+> [unix.stackexchange.com: Why is bash standard on Linux?](http://unix.stackexchange.com/questions/28749/why-is-bash-standard-on-linux)
+
 # Current Bash Version
 
 ```bash
