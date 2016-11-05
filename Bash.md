@@ -164,3 +164,4 @@ See [Use the Unofficial Bash Strict Mode (Unless You Looove Debugging)](http://r
 
 * [Strict Mode](http://redsymbol.net/articles/unofficial-bash-strict-mode/)
 * [Hooks: pre-exec and pre-cmd](https://github.com/rcaloras/bash-preexec)
+* [Writing Robust Bash Shell Scripts](http://www.davidpashley.com/articles/writing-robust-shell-scripts/)
