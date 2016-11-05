@@ -32,6 +32,20 @@ See [owigger-snippets.blogspot.com: double colons in Bourne Shell function names
 > alias foo::bar=foo__bar
 > ```
 
+# Error Handling
+
+## In Strict-Mode
+
+```
+#!/bin/bash
+set -o errexit ; set -o nounset
+
+bad_command || do_err_handle
+good_command
+```
+
+See [stackoverflow.com: proper way to detect shell exit code when errexit option set](http://stackoverflow.com/questions/9629710/proper-way-to-detect-shell-exit-code-when-errexit-option-set)
+
 # Resources
 
 * [Strict Mode](http://redsymbol.net/articles/unofficial-bash-strict-mode/)
