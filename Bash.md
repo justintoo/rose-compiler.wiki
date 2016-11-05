@@ -32,6 +32,20 @@ See [owigger-snippets.blogspot.com: double colons in Bourne Shell function names
 > alias foo::bar=foo__bar
 > ```
 
+# Variables
+
+## Default Values
+
+```bash
+# Variable $foo has not been set. In strict mode,
+# next line triggers an error.
+bar=$foo
+
+# ${VARNAME:-DEFAULT_VALUE} evals to DEFAULT_VALUE if VARNAME undefined.
+# So here, $bar is set to "alpha":
+bar=${foo:-alpha}
+```
+
 # Arrays
 
 ```bash
