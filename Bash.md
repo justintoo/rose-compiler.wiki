@@ -136,6 +136,30 @@ set -e
 
 See [Use the Unofficial Bash Strict Mode (Unless You Looove Debugging)](http://redsymbol.net/articles/unofficial-bash-strict-mode/).
 
+### Command Chains
+
+Fail script if `second_task` fails:
+
+```bash
+first_task && {
+    second_task
+    third_task
+}
+next_task
+```
+
+The following will not work as you might expect/plan:
+
+```bash
+first_task && second_task && third_task
+# And more lines of code following:
+next_task
+```
+
+The potential problem: if `second_task` fails, `third_task` will not run, and execution will continue to the next line of code - `next_task`, in this example. This may be exactly the behavior you want. Alternatively, you may be intending that if `second_task` fails, the script should immediately exit with its error code.
+
+See [Use the Unofficial Bash Strict Mode (Unless You Looove Debugging)](http://redsymbol.net/articles/unofficial-bash-strict-mode/).
+
 # Resources
 
 * [Strict Mode](http://redsymbol.net/articles/unofficial-bash-strict-mode/)
