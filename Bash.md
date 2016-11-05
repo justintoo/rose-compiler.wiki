@@ -95,9 +95,9 @@ See [Use the Unofficial Bash Strict Mode (Unless You Looove Debugging)](http://r
 
 # Error Handling
 
-## In Strict-Mode
+### Handle an error
 
-```
+```bash
 #!/bin/bash
 set -o errexit ; set -o nounset
 
@@ -106,6 +106,35 @@ good_command
 ```
 
 See [stackoverflow.com: proper way to detect shell exit code when errexit option set](http://stackoverflow.com/questions/9629710/proper-way-to-detect-shell-exit-code-when-errexit-option-set).
+
+### Force Pass
+
+```bash
+# "grep -c" reports the number of matching lines. If the number is 0,
+# then grep's exit status is 1, but we don't care - we just want to
+# know the number of matches, even if that number is zero.
+
+# Under strict mode, the next line aborts with an error:
+count=$(grep -c some-string some-file)
+
+# But this one behaves more nicely:
+count=$(grep -c some-string some-file || true)
+```
+
+See [Use the Unofficial Bash Strict Mode (Unless You Looove Debugging)](http://redsymbol.net/articles/unofficial-bash-strict-mode/).
+
+### Obtain exit code
+
+Temporarily disable errexit:
+
+```bash
+set +e
+count=$(grep -c some-string some-file)
+retval=$?
+set -e
+```
+
+See [Use the Unofficial Bash Strict Mode (Unless You Looove Debugging)](http://redsymbol.net/articles/unofficial-bash-strict-mode/).
 
 # Resources
 
