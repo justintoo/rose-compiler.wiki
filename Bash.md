@@ -32,6 +32,53 @@ See [owigger-snippets.blogspot.com: double colons in Bourne Shell function names
 > alias foo::bar=foo__bar
 > ```
 
+# Arrays
+
+```bash
+#!/bin/bash
+names=(
+  "Aaron Maxwell"
+  "Wayne Gretzky"
+  "David Beckham"
+  "Anderson da Silva"
+)
+
+echo "With default IFS value..."
+for name in ${names[@]}; do
+  echo "$name"
+done
+
+echo ""
+echo "With strict-mode IFS value..."
+IFS=$'\n\t'
+for name in ${names[@]}; do
+  echo "$name"
+done
+```
+
+Here's the output:
+
+```bash
+With default IFS value...
+Aaron
+Maxwell
+Wayne
+Gretzky
+David
+Beckham
+Anderson
+da
+Silva
+
+With strict-mode IFS value...
+Aaron Maxwell
+Wayne Gretzky
+David Beckham
+Anderson da Silva
+```
+
+See [Use the Unofficial Bash Strict Mode (Unless You Looove Debugging)](http://redsymbol.net/articles/unofficial-bash-strict-mode/).
+
 # Error Handling
 
 ## In Strict-Mode
@@ -44,7 +91,7 @@ bad_command || do_err_handle
 good_command
 ```
 
-See [stackoverflow.com: proper way to detect shell exit code when errexit option set](http://stackoverflow.com/questions/9629710/proper-way-to-detect-shell-exit-code-when-errexit-option-set)
+See [stackoverflow.com: proper way to detect shell exit code when errexit option set](http://stackoverflow.com/questions/9629710/proper-way-to-detect-shell-exit-code-when-errexit-option-set).
 
 # Resources
 
