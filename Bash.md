@@ -31,3 +31,8 @@ See [owigger-snippets.blogspot.com: double colons in Bourne Shell function names
 >
 > alias foo::bar=foo__bar
 > ```
+
+# Resources
+
+* [Strict Mode](http://redsymbol.net/articles/unofficial-bash-strict-mode/)
+* [Hooks: pre-exec and pre-cmd](https://github.com/rcaloras/bash-preexec)
