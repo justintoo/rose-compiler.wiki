@@ -46,6 +46,20 @@ bar=$foo
 bar=${foo:-alpha}
 ```
 
+# Error Handling
+
+## Exception Handling - try/catch
+
+```bash
+{ # try
+
+    command1
+
+} || { # catch
+    # save log for exception 
+}
+```
+
 # Arrays
 
 ```bash
